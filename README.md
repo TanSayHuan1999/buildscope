@@ -15,6 +15,12 @@ fixture eval corpus that scores **15/15 (100%)**.
 
 ![status](https://github.com/TanSayHuan1999/buildscope/actions/workflows/ci.yml/badge.svg)
 
+## Demo
+
+**Watch it against the live deployment** — five real repos at 100%, then the sample set’s failed run opened up to its verdict with the proving log lines, and the flaky board:
+
+https://github.com/user-attachments/assets/18e53acf-5490-4a63-bc72-dec109dd5b3e
+
 ## How it works
 
 1. **Sync** — polls the GitHub Actions API per tracked repo and stores
