@@ -3,14 +3,40 @@
 package eval
 
 import (
+	"embed"
 	"encoding/json"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"sort"
 
 	"github.com/TanSayHuan1999/buildscope/internal/store"
 )
+
+//go:embed corpus
+var corpusFS embed.FS
+
+// LoadCorpusFS reads the corpus embedded in the binary, so commands like
+// seed-sample work anywhere (including the deployed container, which
+// contains only the binary).
+func LoadCorpusFS() ([]Case, error) {
+	sub, err := fs.Sub(corpusFS, "corpus")
+	if err != nil {
+		return nil, err
+	}
+	return loadCorpus(sub)
+}
+
+// LoadCorpusAuto prefers the on-disk corpus (repo checkouts, tests) and
+// falls back to the embedded copy.
+func LoadCorpusAuto() ([]Case, error) {
+	dir := DefaultCorpusDir()
+	if _, err := os.Stat(filepath.Join(dir, "expected.json")); err == nil {
+		return LoadCorpus(dir)
+	}
+	return LoadCorpusFS()
+}
 
 // Case is one corpus fixture.
 type Case struct {
@@ -32,7 +58,11 @@ type jobFixture struct {
 
 // LoadCorpus reads all cases from a corpus directory.
 func LoadCorpus(dir string) ([]Case, error) {
-	expRaw, err := os.ReadFile(filepath.Join(dir, "expected.json"))
+	return loadCorpus(os.DirFS(dir))
+}
+
+func loadCorpus(fsys fs.FS) ([]Case, error) {
+	expRaw, err := fs.ReadFile(fsys, "expected.json")
 	if err != nil {
 		return nil, err
 	}
@@ -47,11 +77,11 @@ func LoadCorpus(dir string) ([]Case, error) {
 	sort.Strings(names)
 	var cases []Case
 	for _, name := range names {
-		logRaw, err := os.ReadFile(filepath.Join(dir, name+".log"))
+		logRaw, err := fs.ReadFile(fsys, name+".log")
 		if err != nil {
 			return nil, err
 		}
-		jobRaw, err := os.ReadFile(filepath.Join(dir, name+".job.json"))
+		jobRaw, err := fs.ReadFile(fsys, name+".job.json")
 		if err != nil {
 			return nil, err
 		}

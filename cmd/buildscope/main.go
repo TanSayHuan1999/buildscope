@@ -90,7 +90,11 @@ func main() {
 			fmt.Printf("classified %d failed jobs\n", n)
 			return
 		case "seed-sample":
-			if err := sampledata.Seed(context.Background(), st, eval.DefaultCorpusDir()); err != nil {
+			cases, err := eval.LoadCorpusAuto()
+			if err != nil {
+				log.Fatalf("seed-sample: loading corpus: %v", err)
+			}
+			if err := sampledata.Seed(context.Background(), st, cases); err != nil {
 				log.Fatalf("seed-sample: %v", err)
 			}
 			n, err := classify.Run(context.Background(), st)

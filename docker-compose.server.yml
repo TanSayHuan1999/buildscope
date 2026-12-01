@@ -1,0 +1,22 @@
+# Server override for vps-1 — buildscope as the fifth tenant.
+# Lives in this repo; on the server it sits in /srv/buildscope next to
+# docker-compose.yml. See DEPLOY.md for the full no-rebuild runbook.
+#
+# DB_PASSWORD comes from /srv/buildscope/.env (deploy-owned, mode 600,
+# generated at deploy time). The app reads GITHUB_TOKEN from
+# /srv/buildscope/env (env_file; may be empty — sync then runs at the
+# unauthenticated rate limit).
+services:
+  db:
+    ports: !reset []
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: <redacted>
+  app:
+    ports: !override ["127.0.0.1:8084:8080"]
+    restart: unless-stopped
+    env_file:
+      - /srv/buildscope/env
+    environment:
+      DATABASE_URL: postgres://buildscope:${DB_PASSWORD}@db:5432/buildscope?sslmode=disable
+      PORT: "8080"

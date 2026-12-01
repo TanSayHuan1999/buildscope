@@ -28,11 +28,7 @@ type failureSpec struct {
 }
 
 // Seed inserts (idempotently) the sample repo and its run history.
-func Seed(ctx context.Context, st store.Store, corpusDir string) error {
-	cases, err := eval.LoadCorpus(corpusDir)
-	if err != nil {
-		return fmt.Errorf("loading corpus for sample data: %w", err)
-	}
+func Seed(ctx context.Context, st store.Store, cases []eval.Case) error {
 	byName := map[string]eval.Case{}
 	for _, c := range cases {
 		byName[c.Name] = c

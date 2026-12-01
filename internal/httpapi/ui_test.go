@@ -8,6 +8,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/TanSayHuan1999/buildscope/eval"
 	"github.com/TanSayHuan1999/buildscope/internal/classify"
 	"github.com/TanSayHuan1999/buildscope/internal/sampledata"
 	"github.com/TanSayHuan1999/buildscope/internal/store"
@@ -17,7 +18,11 @@ func sampleServer(t *testing.T) *Server {
 	t.Helper()
 	st := store.NewMemoryStore()
 	ctx := context.Background()
-	if err := sampledata.Seed(ctx, st, "../../eval/corpus"); err != nil {
+	cases, err := eval.LoadCorpus("../../eval/corpus")
+	if err != nil {
+		t.Fatalf("loading corpus: %v", err)
+	}
+	if err := sampledata.Seed(ctx, st, cases); err != nil {
 		t.Fatalf("seeding sample data: %v", err)
 	}
 	if _, err := classify.Run(ctx, st); err != nil {
