@@ -47,3 +47,15 @@ buildscope repo with that content) — after which CI runs on every
 push and its status can be verified with `gh run list`. Until then,
 "CI green" rests on the identical local pipeline: vet + all tests +
 integration + eval, all passing.
+
+## CI resolution (2026-12-01, parent session)
+- Workflow file added via the GitHub web UI (commit ed90f26) — the gh
+  token lacks the workflow scope, as documented.
+- CI run #1 FAILED on the fresh checkout: `LoadCorpus: open
+  dotnet-build-error.log: no such file or directory`. Root cause: the
+  blanket `*.log` rule in .gitignore had swallowed every eval-corpus
+  .log fixture, so only the .job.json/expected.json halves were ever
+  committed. Local tests passed because the files exist on disk.
+- Fix (commit 9915131): `!eval/corpus/*.log` negation + all 15 fixture
+  logs committed. CI run #2 on 9915131: SUCCESS — vet, unit tests,
+  Postgres integration test and the eval all pass on GitHub's runners.
