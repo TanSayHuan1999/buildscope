@@ -10,8 +10,6 @@ services:
   db:
     ports: !reset []
     restart: unless-stopped
-    environment:
-      POSTGRES_PASSWORD: <redacted>
   app:
     ports: !override ["127.0.0.1:8084:8080"]
     restart: unless-stopped

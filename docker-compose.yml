@@ -3,7 +3,7 @@ services:
     image: postgres:16
     environment:
       POSTGRES_USER: buildscope
-      POSTGRES_PASSWORD: <redacted>
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-buildscope}
       POSTGRES_DB: buildscope
     ports:
       - "5436:5432"
