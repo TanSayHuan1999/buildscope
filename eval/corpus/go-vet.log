@@ -1,0 +1,4 @@
+##[group]Run go vet ./...
+# github.com/TanSayHuan1999/settle/internal/httpapi
+internal/httpapi/httpapi.go:212:2: call to time.Since is not deferred
+##[error]Process completed with exit code 1.

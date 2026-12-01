@@ -1,0 +1,5 @@
+##[group]Run dotnet build
+BookingService.cs(58,17): error CS1002: ; expected [/home/runner/work/slotwise/Slotwise.csproj]
+Build FAILED.
+    1 Error(s)
+##[error]Process completed with exit code 1.

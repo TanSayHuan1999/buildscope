@@ -1,0 +1,6 @@
+##[group]Run npm run lint
+/home/runner/work/webshop/src/cart.ts
+  12:7  error  'total' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  30:3  error  Unexpected console statement  no-console
+✖ 2 problems (2 errors, 0 warnings)
+##[error]Process completed with exit code 1.

@@ -1,0 +1,7 @@
+##[group]Run npm ci
+npm ERR! code ERESOLVE
+npm ERR! ERESOLVE unable to resolve dependency tree
+npm ERR! While resolving: webshop@1.4.0
+npm ERR! Found: react@19.0.0
+npm ERR! node_modules/react
+##[error]Process completed with exit code 1.

@@ -1,2 +1,3 @@
 /buildscope
 *.log
+!eval/corpus/*.log

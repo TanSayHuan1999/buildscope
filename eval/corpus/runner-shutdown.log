@@ -1,0 +1,4 @@
+##[group]Run go test ./...
+=== RUN   TestSyncIdempotent
+The runner has received a shutdown signal. This can happen if the runner service is stopped or removed, or a manual start was cancelled.
+##[error]The operation was canceled.

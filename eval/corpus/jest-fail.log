@@ -1,0 +1,6 @@
+##[group]Run npm test
+FAIL src/checkout.test.ts
+  ● checkout › applies discount
+    expect(received).toBe(expected)
+Tests:       1 failed, 23 passed, 24 total
+##[error]Process completed with exit code 1.

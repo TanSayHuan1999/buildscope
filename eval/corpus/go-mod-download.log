@@ -1,0 +1,4 @@
+##[group]Run go test ./...
+go: downloading github.com/jackc/pgx/v5 v5.7.1
+go: github.com/jackc/pgx/v5@v5.7.1: Get "https://proxy.golang.org/github.com/jackc/pgx/v5/@v/v5.7.1.zip": dial tcp 142.250.72.81:443: i/o timeout
+##[error]Process completed with exit code 1.

@@ -1,0 +1,6 @@
+##[group]Run pytest -q
+....................FF
+FAILED tests/test_cart.py::test_total_with_discount - assert 899 == 999
+FAILED tests/test_cart.py::test_empty_cart - assert 1 == 0
+2 failed, 41 passed in 3.17s
+##[error]Process completed with exit code 1.
