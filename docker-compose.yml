@@ -20,6 +20,7 @@ services:
     environment:
       DATABASE_URL: postgres://buildscope:buildscope@db:5432/buildscope?sslmode=disable
       PORT: "8080"
+      REPOS: ${REPOS:-}
     ports:
       - "8084:8080"
     depends_on:
