@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/TanSayHuan1999/buildscope/internal/classify"
 	"github.com/TanSayHuan1999/buildscope/internal/store"
 	"github.com/TanSayHuan1999/buildscope/internal/syncer"
 )
@@ -27,6 +28,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /healthz", s.handleHealth)
 	mux.HandleFunc("GET /api/repos", s.handleListRepos)
 	mux.HandleFunc("GET /api/repos/{owner}/{name}/runs", s.handleListRuns)
+	mux.HandleFunc("GET /api/repos/{owner}/{name}/flaky", s.handleFlaky)
 	mux.HandleFunc("GET /api/runs/{id}", s.handleGetRun)
 	mux.HandleFunc("POST /api/sync", s.handleSync)
 	s.registerUI(mux)
@@ -136,6 +138,27 @@ func (s *Server) handleGetRun(w http.ResponseWriter, r *http.Request) {
 		resp.Jobs = append(resp.Jobs, jr)
 	}
 	writeJSON(w, http.StatusOK, resp)
+}
+
+func (s *Server) handleFlaky(w http.ResponseWriter, r *http.Request) {
+	repo, err := s.Store.GetRepo(r.Context(), r.PathValue("owner"), r.PathValue("name"))
+	if errors.Is(err, store.ErrNotFound) {
+		writeErr(w, http.StatusNotFound, "repo not tracked")
+		return
+	}
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	stats, err := classify.FlakyForRepo(r.Context(), s.Store, repo.ID)
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if stats == nil {
+		stats = []classify.FlakyStat{}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"repo": repo, "flaky": stats})
 }
 
 func (s *Server) handleSync(w http.ResponseWriter, r *http.Request) {

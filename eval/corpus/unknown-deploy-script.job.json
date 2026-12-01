@@ -1,0 +1,10 @@
+{
+  "name": "deploy",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Deploy to staging",
+      "conclusion": "failure"
+    }
+  ]
+}

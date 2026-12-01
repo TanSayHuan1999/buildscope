@@ -1,0 +1,10 @@
+{
+  "name": "vet",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Run go vet",
+      "conclusion": "failure"
+    }
+  ]
+}

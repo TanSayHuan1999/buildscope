@@ -1,0 +1,10 @@
+{
+  "name": "integration",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Integration tests",
+      "conclusion": "timed_out"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "go-test-failure": "test_failure",
+  "go-build-error": "build_failure",
+  "go-vet": "lint_or_type",
+  "ts-type-error": "lint_or_type",
+  "npm-install-fail": "dependency_or_setup",
+  "go-mod-download": "dependency_or_setup",
+  "runner-shutdown": "infra_or_runner",
+  "oom-kill": "infra_or_runner",
+  "step-timeout": "infra_or_runner",
+  "pytest-fail": "test_failure",
+  "eslint-fail": "lint_or_type",
+  "dotnet-build-error": "build_failure",
+  "jest-fail": "test_failure",
+  "unknown-deploy-script": "unknown",
+  "green-run": "none"
+}

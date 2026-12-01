@@ -1,0 +1,10 @@
+{
+  "name": "typecheck",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Typecheck",
+      "conclusion": "failure"
+    }
+  ]
+}

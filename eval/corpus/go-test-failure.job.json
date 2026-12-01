@@ -1,0 +1,10 @@
+{
+  "name": "build-test",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Run tests",
+      "conclusion": "failure"
+    }
+  ]
+}

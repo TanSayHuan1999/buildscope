@@ -1,0 +1,10 @@
+{
+  "name": "lint",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Run ESLint",
+      "conclusion": "failure"
+    }
+  ]
+}

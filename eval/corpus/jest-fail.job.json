@@ -1,0 +1,10 @@
+{
+  "name": "test",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "name": "Run unit tests",
+      "conclusion": "failure"
+    }
+  ]
+}
