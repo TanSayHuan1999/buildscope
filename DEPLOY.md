@@ -1,7 +1,7 @@
 # Deploying buildscope on vps-1 — WITHOUT a rebuild
 
 buildscope becomes the **fifth tenant** on vps-1 (Hetzner CX23,
-5.222.0.70) at https://buildscope.eveningstack.com → 127.0.0.1:8084.
+5.222.0.70) at https://buildscope.eveningstack.com → 127.0.0.1:8085.
 
 **Do NOT redeploy the cloud-init bootstrap for this.** A rebuild
 wipes every tenant's database and deletes `/srv/doclens/env` (the
@@ -40,16 +40,16 @@ printf 'DB_PASSWORD=%s\n' "$(openssl rand -hex 24)" > .env
 chmod 600 .env
 touch env && chmod 600 env        # GITHUB_TOKEN lands here, step 5
 
-# 3. Bring the stack up (db + app on 127.0.0.1:8084)
+# 3. Bring the stack up (db + app on 127.0.0.1:8085)
 docker compose -f docker-compose.yml -f docker-compose.server.yml up -d --build
-curl -s localhost:8084/healthz    # {"ok":true}
+curl -s localhost:8085/healthz    # {"ok":true}
 
 # 4. Route the subdomain (Caddy picks up a certificate automatically
 #    once DNS resolves)
 sudo tee -a /etc/caddy/Caddyfile > /dev/null <<'EOF'
 
 buildscope.eveningstack.com {
-    reverse_proxy 127.0.0.1:8084
+    reverse_proxy 127.0.0.1:8085
 }
 EOF
 sudo caddy validate --config /etc/caddy/Caddyfile
@@ -61,7 +61,7 @@ docker compose -f docker-compose.yml -f docker-compose.server.yml up -d
 
 # 6. First data: seed the SAMPLE dataset, then sync the real repos
 docker compose -f docker-compose.yml -f docker-compose.server.yml exec app /buildscope seed-sample
-curl -s -X POST localhost:8084/api/sync
+curl -s -X POST localhost:8085/api/sync
 
 # 7. Verify from the outside (after DNS propagates)
 curl -s https://buildscope.eveningstack.com/healthz
